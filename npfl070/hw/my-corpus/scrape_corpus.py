@@ -48,10 +48,10 @@ def download_corpus():
     print(f"Corpus saved into {CORPUS_FILE}")
 
 
-def analyze_corpus(top_count=50):
+def analyze_corpus(top_count: int = 50):
     with open(CORPUS_FILE, "r", encoding="utf-8") as f:
         text = f.read().lower()
-    # really simple tokenization
+    # really simple tokenization, keeping "ss" etc.
     tokens = re.findall(r"\b\w+\b", text, re.UNICODE)
     freq = Counter(tokens)
     most_common = freq.most_common(top_count)
